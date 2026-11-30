@@ -167,6 +167,12 @@ export function AdminPaymentDetails() {
                 </p>
               )}
             </article>
+            <Link
+              className="button button-outline self-start"
+              to={"/admin/orders/" + id}
+            >
+              View order #{id}
+            </Link>
             <h2>Payment attempts</h2>
             {history.isPending ? (
               <LoadingCards />

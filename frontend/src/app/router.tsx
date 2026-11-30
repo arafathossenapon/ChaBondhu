@@ -190,6 +190,27 @@ export const router = createBrowserRouter([
                 }),
               },
               {
+                path: "orders",
+                lazy: async () => ({
+                  Component: (await import("../features/admin/oversight"))
+                    .OrderOversight,
+                }),
+              },
+              {
+                path: "orders/:id",
+                lazy: async () => ({
+                  Component: (await import("../features/orders/history"))
+                    .OrderDetailPage,
+                }),
+              },
+              {
+                path: "listings",
+                lazy: async () => ({
+                  Component: (await import("../features/admin/oversight"))
+                    .ListingOversight,
+                }),
+              },
+              {
                 path: "verification",
                 lazy: async () => ({
                   Component: (await import("../features/admin/verification"))

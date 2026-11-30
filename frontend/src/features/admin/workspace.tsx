@@ -11,6 +11,8 @@ export function AdminWorkspace() {
         </NavLink>
         <NavLink to="/admin/verification">Factory verification</NavLink>
         <NavLink to="/admin/payments">Payment oversight</NavLink>
+        <NavLink to="/admin/orders">Order oversight</NavLink>
+        <NavLink to="/admin/listings">Listing oversight</NavLink>
       </nav>
       <div className="min-w-0">
         <Outlet />
