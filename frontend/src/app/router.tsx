@@ -2,11 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 import { AppShell } from "./shell";
 import { NotFound, RouteLoading } from "./route-states";
 
-import {
-  AccountLanding,
-  RoleRoute,
-  SignedInRoute,
-} from "../features/auth/access";
+import { RoleRoute, SignedInRoute } from "../features/auth/access";
 
 export const router = createBrowserRouter([
   {
@@ -180,7 +176,42 @@ export const router = createBrowserRouter([
         path: "admin",
         element: <RoleRoute role="ADMIN" />,
         children: [
-          { index: true, element: <AccountLanding title="Admin account" /> },
+          {
+            lazy: async () => ({
+              Component: (await import("../features/admin/workspace"))
+                .AdminWorkspace,
+            }),
+            children: [
+              {
+                index: true,
+                lazy: async () => ({
+                  Component: (await import("../features/admin/workspace"))
+                    .AdminOverview,
+                }),
+              },
+              {
+                path: "verification",
+                lazy: async () => ({
+                  Component: (await import("../features/admin/verification"))
+                    .FactoryVerification,
+                }),
+              },
+              {
+                path: "payments",
+                lazy: async () => ({
+                  Component: (await import("../features/admin/payments"))
+                    .AdminPayments,
+                }),
+              },
+              {
+                path: "payments/:id",
+                lazy: async () => ({
+                  Component: (await import("../features/admin/payments"))
+                    .AdminPaymentDetails,
+                }),
+              },
+            ],
+          },
         ],
       },
       {
