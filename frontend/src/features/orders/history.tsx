@@ -114,6 +114,7 @@ export function OrderDetailPage() {
   const { id } = useParams();
   const { session, request } = useSession();
   const factory = session?.account.role === "FACTORY";
+  const admin = session?.account.role === "ADMIN";
   const detailKey = ["orders", session?.account.id, "detail", id] as const;
   const order = useQuery({
     queryKey: detailKey,
@@ -131,9 +132,15 @@ export function OrderDetailPage() {
       <section className="grower-section" aria-label="Order details">
         <Link
           className="button button-outline self-start"
-          to={factory ? "/factory/orders" : "/grower/orders"}
+          to={
+            admin
+              ? "/admin/orders"
+              : factory
+                ? "/factory/orders"
+                : "/grower/orders"
+          }
         >
-          Back to my orders
+          {admin ? "Back to order oversight" : "Back to my orders"}
         </Link>
         {!validId(id) ? (
           <p className="market-card">Invalid order reference.</p>

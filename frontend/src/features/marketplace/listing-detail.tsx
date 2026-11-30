@@ -86,6 +86,14 @@ export function ListingDetail() {
               {session?.account.role === "FACTORY" &&
                 data.isActive &&
                 data.status === "ACTIVE" && <RequestLink listing={data} />}
+              {session?.account.role === "ADMIN" && (
+                <Link
+                  className="button button-outline"
+                  to={`/admin/listings?id=${data.id}`}
+                >
+                  Open in listing oversight
+                </Link>
+              )}
               {data.qualityDescription && (
                 <div>
                   <h3 className="font-semibold">Quality</h3>
