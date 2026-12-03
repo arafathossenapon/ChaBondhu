@@ -1,3 +1,4 @@
+import { jwtSecret } from "../jwt-secret";
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
@@ -20,10 +21,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey:
-        configService.get<string>("JWT_BEARER_SECRET") ||
-        process.env.JWT_BEARER_SECRET ||
-        "chabondhu_dev_secret_key_change_in_production",
+      secretOrKey: jwtSecret(configService),
     });
   }
 

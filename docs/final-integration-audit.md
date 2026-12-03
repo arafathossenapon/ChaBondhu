@@ -1,0 +1,9 @@
+# Final integration audit
+
+- Baseline: b1839f132d7892228c403effa10f82f62e222cb8 (PR #18 merge).
+- Playwright: 61 passed. Fixtures cover registration, session expiry and denial, onboarding, factory verification, listing and offer management, procurement, order requests, pickup, settlement and admin actions.
+- PostgreSQL integration: 40 passed across the backend and concurrency suites. Coverage includes reservation and competing requests, ownership and role enforcement, pickup and collection, amount calculation, idempotency, receipt decisions and completion. Scheduler: 2 passed. Frontend unit: 6 passed. No skips reported. The browser fixture suite and database suite test separate layers.
+- Live Edge checked the landing page, login, all three dashboards, participant order and settlement reads, and admin payment attempt history. Grower and Admin were checked at 390 px and Factory at 1440 px. The sampled pages had zero uncaught page errors, HTTP errors or horizontal overflow. Live mutation flows and a complete visual pass were not repeated against retained demo data.
+- Both production builds and TypeScript checks passed. Frontend ESLint passed. Backend ESLint could not start because its ESLint 9 flat configuration is missing. Vite emitted two Rollup warnings for Zod dependency annotations. The entry JS bundle was approximately 491 kB uncompressed. Leave optimization until profiling identifies a measurable problem.
+- Both retained databases showed the same seven migration entries and 131 public constraints in read-only inventory. Synchronization is disabled. The integration tests exercised schema setup and transactions in a temporary PostgreSQL instance. The inventory alone does not establish full schema equivalence or production query plans.
+- Release remains blocked by the backend dependency advisories and deployment controls in the [security audit](security-audit.md). No production deployment occurred.
