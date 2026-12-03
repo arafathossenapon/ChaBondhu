@@ -1,3 +1,4 @@
+import { jwtSecret } from "./jwt-secret";
 import { Module } from "@nestjs/common";
 import { PassportModule } from "@nestjs/passport";
 import { JwtModule } from "@nestjs/jwt";
@@ -15,10 +16,7 @@ import { JwtStrategy } from "./strategies/jwt.strategy";
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
-        secret:
-          configService.get<string>("JWT_BEARER_SECRET") ||
-          process.env.JWT_BEARER_SECRET ||
-          "chabondhu_dev_secret_key_change_in_production",
+        secret: jwtSecret(configService),
         signOptions: {
           expiresIn: "7d",
         },
