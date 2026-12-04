@@ -67,7 +67,9 @@ test("isolated listing UI applies filters, paginates and opens details", async (
   await expect(page).toHaveURL(/teaGrade=CTC&district=Panchagarh/);
   await page.getByRole("link", { name: "Next page" }).click();
   await expect(page.getByText("Page 2 of 2")).toBeVisible();
-  await page.getByRole("link", { name: "CTC Premium" }).click();
+  await page
+    .getByRole("link", { name: "View harvest details for CTC Premium" })
+    .click();
   await expect(
     page.getByRole("heading", { name: "CTC Premium" }),
   ).toBeVisible();

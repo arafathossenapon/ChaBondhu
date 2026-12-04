@@ -16,11 +16,7 @@ function ListingCard({ listing }: { listing: Listing }) {
   return (
     <article className="market-card listing-card">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h2>
-          <Link to={"/marketplace/listings/" + listing.id}>
-            {listing.teaGrade}
-          </Link>
-        </h2>
+        <h2>{listing.teaGrade}</h2>
         <Status status={listing.isActive ? listing.status : "Unavailable"} />
       </div>
       {listing.farmerProfile && (
@@ -42,6 +38,13 @@ function ListingCard({ listing }: { listing: Listing }) {
           <dd>{listing.collectionLocation}</dd>
         </div>
       </dl>
+      <Link
+        className="button button-outline mt-4"
+        to={"/marketplace/listings/" + listing.id}
+      >
+        View harvest details
+        <span className="sr-only"> for {listing.teaGrade}</span>
+      </Link>
     </article>
   );
 }
