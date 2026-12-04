@@ -169,6 +169,9 @@ test("admin pages through settlements and reads a payment, attempts and the link
     page.getByText("Receipt unclear", { exact: true }),
   ).toBeVisible();
   await page.getByRole("link", { name: "View order #7" }).click();
+  await page.getByRole("link", { name: "Back to order oversight" }).click();
+  await lookup(page, "Order ID", "7");
+  await expect(page).toHaveURL(/\/admin\/orders\/7$/);
   await expect(
     page.getByRole("heading", { name: "Order #7", exact: true }),
   ).toBeVisible();
