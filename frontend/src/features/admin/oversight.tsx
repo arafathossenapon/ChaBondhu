@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useSession } from "../auth/session-context";
 import { validId, type Listing } from "../marketplace/contracts";
 import { day, kg, LoadingCards, MarketError, Status } from "../marketplace/ui";
@@ -9,7 +9,7 @@ import { Decision } from "./decision";
 import { Lookup, useLookup } from "./lookup";
 
 export function OrderOversight() {
-  const lookup = useLookup();
+  const navigate = useNavigate();
   return (
     <>
       <header className="grower-heading">
@@ -17,15 +17,11 @@ export function OrderOversight() {
         <p>View an order, pickup, and settlement by order ID.</p>
       </header>
       <section className="grower-section" aria-label="Order lookup">
-        <Lookup label="Order ID" {...lookup} />
-        {validId(lookup.id) && (
-          <Link
-            className="button button-outline self-start"
-            to={`/admin/orders/${lookup.id}`}
-          >
-            Open order #{lookup.id}
-          </Link>
-        )}
+        <Lookup
+          label="Order ID"
+          id=""
+          submit={(id) => void navigate("/admin/orders/" + id)}
+        />
       </section>
     </>
   );
